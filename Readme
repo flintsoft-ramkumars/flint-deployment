@@ -50,3 +50,22 @@ services:
       - ./conf.d:/etc/nginx/conf.d:ro
       - ./certs:/etc/nginx/certs:ro
       - ./html:/usr/share/nginx/html:ro
+
+  networks:
+  flintsoft_network:
+    external: true
+services:
+  flintsoft_keycloak:
+    image: ghcr.io/flintsoft-ramkumars/keycloak:26.5.6
+    command: start
+    restart: always
+    networks:
+      - flintsoft_network
+    environment:
+      - KC_METRICS_ENABLED=true
+      - KC_HEALTH_ENABLED=true
+      - KC_LOG_LEVEL=INFO
+      - KC_REALM_NAME=flintsoft_ih_realm
+      - KC_PROXY_HEADERS=xforwarded
+      - KC_HTTP_ENABLED=true
+      - KC_HOSTNAME_ADMIN=https://admin.flintcubeaccount.insurancehouse.ae
